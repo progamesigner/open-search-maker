@@ -1,0 +1,43 @@
+name: Checks
+
+on:
+  merge_group: null
+  pull_request: null
+  workflow_call: null
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "24"
+  DO_NOT_TRACK: "1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ github.sha }}
+    - uses: progamesigner/workflow-validator-action@89f560e6e35bd742b601428af354acb453ee93d5 # v1.0.0
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        cache: npm
+        node-version: ${{ env.NODE_VERSION }}
+    - name: Install
+      run: npm ci
+    - name: Lint
+      run: npm run lint
+    - name: Build
+      env:
+        NEXT_PUBLIC_DPASTE_API: ${{ vars.NEXT_PUBLIC_DPASTE_API }}
+      run: npm run build
+    - name: Upload preview build
+      if: github.event_name == 'push' && github.ref_type == 'branch' && !github.event.deleted && github.actor != 'dependabot[bot]'
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: preview-build
+        path: out/
+        include-hidden-files: true
+        retention-days: 1
+        if-no-files-found: error
