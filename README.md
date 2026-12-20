@@ -16,7 +16,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Deploying to Cloudflare
 
-The site is a static Next.js export (`out/`) served by Cloudflare Workers static assets. GitHub Actions ([`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml)) lints and builds every push.
+The site is a static Next.js export (`out/`) served by Cloudflare Workers static assets. GitHub Actions ([`.github/workflows/deploy.yaml`](.github/workflows/deploy.yaml)) lints and builds every push. After Next.js exports the site, `cf build` packages `out/` using `deploy/wrangler.config.ts`.
 
 - `main` deploys to `open-search-maker.0x148.com`.
 - Other branches upload a preview version to `https://<branch>-open-search-maker.<subdomain>.workers.dev`.
