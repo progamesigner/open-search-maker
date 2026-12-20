@@ -3,7 +3,7 @@
 *.pem
 *.tsbuildinfo
 /.next
-/node_modules
+node_modules/
 /out
 next-env.d.ts
 
