@@ -39,3 +39,9 @@ button-submit =
     [pending] Making ...
    *[other] Make
   }
+
+licenses = Licenses
+
+licenses-language = Language
+licenses-loading = Loading licenses…
+licenses-error = License information could not be loaded.

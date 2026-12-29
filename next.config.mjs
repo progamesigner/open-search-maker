@@ -4,6 +4,7 @@ export default {
     ignoreDuringBuilds: true,
   },
   output: 'export',
+  productionBrowserSourceMaps: true,
   turbopack: {
     rules: {
       '*.ftl': { loaders: ['raw-loader'], as: '*.ts' },

@@ -40,3 +40,9 @@ button-submit =
     [pending] 生成中……
    *[other] 生成
   }
+
+licenses = 许可说明
+
+licenses-language = 语言
+licenses-loading = 正在加载许可说明…
+licenses-error = 无法加载许可说明。

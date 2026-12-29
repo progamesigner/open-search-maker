@@ -40,3 +40,9 @@ button-submit =
     [pending] 產生中⋯⋯
    *[other] 產生
   }
+
+licenses = 授權說明
+
+licenses-language = 語言
+licenses-loading = 正在載入授權說明…
+licenses-error = 無法載入授權說明。

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "build": "next build --turbopack",
+    "build": "next build --turbopack && node scripts/licenses.mjs",
     "dev": "next dev --turbopack",
     "lint": "biome lint ."
   },

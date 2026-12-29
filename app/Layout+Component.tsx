@@ -1,7 +1,11 @@
-import type { JSX, PropsWithChildren } from 'react';
-import { Localized } from '../context/localization';
+'use client';
+
+import { type JSX, type PropsWithChildren, use } from 'react';
+import { LocalizationContext, Localized } from '../context/localization';
 
 export function LayoutComponent({ children }: PropsWithChildren): JSX.Element {
+  const { locale } = use(LocalizationContext);
+
   return (
     <>
       <header className="mt-16 text-center">
@@ -10,7 +14,15 @@ export function LayoutComponent({ children }: PropsWithChildren): JSX.Element {
         </h1>
       </header>
       <main className="mt-16">{children}</main>
-      <footer className="mt-auto flex justify-center p-4">
+      <footer className="mt-auto flex flex-col items-center gap-2 py-4 text-center text-sm sm:text-base">
+        <a
+          href={
+            locale ? `/licenses/?l=${encodeURIComponent(locale)}` : '/licenses/'
+          }
+          className="hover:underline"
+        >
+          <Localized id="licenses">Licenses</Localized>
+        </a>
         <Localized
           id="footer"
           elems={{
